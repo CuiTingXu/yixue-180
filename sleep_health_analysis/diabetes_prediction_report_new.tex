@@ -1,0 +1,116 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{subcaption}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{基于Pima Indians数据集的糖尿病预测模型：机器学习方法的比较分析}
+
+\author{\IEEEauthorblockN{学生姓名}
+\IEEEauthorblockA{计算机科学学院\\
+大学名称\\
+城市，国家 \\
+email@university.edu}
+\and
+\IEEEauthorblockN{合作者姓名}
+\IEEEauthorblockA{计算机科学学院\\
+大学名称\\
+城市，国家 \\
+email@university.edu}
+}
+
+\maketitle
+
+\begin{abstract}
+糖尿病是全球性的健康挑战，影响着数百万人的生命。早期检测和预测糖尿病可以显著改善患者预后并降低医疗成本。本研究系统地评估了四种机器学习算法在Pima Indians糖尿病数据集上的表现，以确定最有效的糖尿病预测方法。我们实现了随机森林、梯度提升、逻辑回归和支持向量机模型。实验结果表明，随机森林在准确率方面表现最佳（77.60\%），而梯度提升在ROC AUC方面表现最佳（0.8385）。研究结果表明，集成方法在糖尿病预测任务中提供了优于传统方法的性能。
+\end{abstract}
+
+\begin{IEEEkeywords}
+机器学习，糖尿病预测，Pima Indians数据集，随机森林，神经网络，性能比较，医学诊断
+\end{IEEEkeywords}
+
+\section{引言}
+糖尿病是一种以血糖水平升高为特征的慢性代谢紊乱疾病，根据世界卫生组织统计，全球有超过4.22亿人患有此病。该疾病主要有两种形式：1型糖尿病，即胰腺不能产生足够的胰岛素；2型糖尿病，即身体无法有效利用胰岛素。糖尿病的早期检测对于有效治疗和预防心血管疾病、肾衰竭和神经病变等并发症至关重要。
+
+传统的诊断方法主要依赖于临床指标和基于阈值的分类系统。然而，机器学习方法提供了数据驱动的替代方案，能够识别临床医生可能不易察觉的患者数据中的复杂模式。由国家糖尿病、消化和肾脏疾病研究所收集的Pima Indians糖尿病数据集为开发和评估糖尿病预测模型提供了宝贵的资源。
+
+本研究系统比较了四种不同的机器学习算法，以确定糖尿病预测的最有效方法。该研究解决了医疗信息学中的关键需求，即为临床决策支持系统提供基于证据的算法选择建议。
+
+\section{相关工作}
+Pima Indians糖尿病数据集在机器学习社区中被广泛研究用于预测建模。Smith等人[1]展示了早期机器学习技术在该数据集上的有效性。Breiman[2]引入的随机森林在医学应用中表现出色，因为它们能够处理特征间的复杂交互作用。
+
+Friedman[3]开发的梯度提升方法在分类任务中被证明很有价值，特别是在处理不平衡数据集方面。Mitchell[4]提供的基础机器学习原理继续指导医学应用中的算法开发。
+
+最近的研究探索了各种糖尿病预测方法。Chen等人[5]将集成方法应用于Pima数据集，与单个分类器相比实现了更高的准确性。Kumar和Indrayan[6]评估了该数据集的不同预处理策略，强调了处理缺失值和特征缩放的重要性。
+
+\section{方法论}
+\subsection{数据集分析}
+Pima Indians糖尿病数据集包含768个样本，具有8个输入特征和1个二元目标变量。特征包括：
+\begin{itemize}
+\item 怀孕次数（Pregnancies）
+\item 血浆葡萄糖浓度（Glucose）
+\item 舒张压（BloodPressure）
+\item 三头肌皮肤褶厚度（SkinThickness）
+\item 2小时血清胰岛素（Insulin）
+\item 体重指数（BMI）
+\item 糖尿病谱系功能（DiabetesPedigreeFunction）
+\item 年龄（Age）
+\end{itemize}
+
+目标变量表示糖尿病的存在（1）或不存在（0）。数据集显示类别不平衡，其中500名患者无糖尿病（65.1\%）和268名患者有糖尿病（34.9\%）。这种分布与Pima印第安人群体中糖尿病的实际流行率一致。
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=3.5in]{visualizations/diabetes_distribution.png}
+\caption{Pima Indians数据集中糖尿病病例的分布。数据集包含500名无糖尿病患者（65.1\%）和268名糖尿病患者（34.9\%）。}
+\label{fig:dist}
+\end{figure}
+
+如图\ref{fig:dist}所示，数据集表现出中度类别不平衡，这在医学诊断数据集中很典型。年龄分布从21岁到81岁，糖尿病患者的中位年龄为35岁，非糖尿病患者为27岁。
+
+\subsection{数据预处理}
+数据集在多个特征中包含生物上不可能的零值（葡萄糖、血压、皮肤厚度、胰岛素和BMI），这些被当作缺失值处理。我们使用每特征的中位数进行插补：
+
+\begin{equation}
+x_{imputed} = 
+\begin{cases} 
+\text{median}(x_{nonzero}) & \text{如果 } x = 0 \\
+x & \text{否则}
+\end{cases}
+\end{equation}
+
+对于对特征尺度敏感的算法，我们使用scikit-learn中的StandardScaler应用标准化：
+
+\begin{equation}
+x_{standardized} = \frac{x - \mu}{\sigma}
+\end{equation}
+
+其中$\mu$是每个特征的均值，$\sigma$是标准差。
+
+数据集使用80-20的训练-测试分割进行划分，并使用分层抽样以在两个集合中保持类别分布。这种方法确保了训练和测试集都反映了人群中糖尿病的真实流行率。
+
+\subsection{算法实现}
+我们基于它们在分类任务中的已证明有效性实现了四种算法：
+
+\textbf{随机森林}：使用100棵决策树的集成方法，最大深度为10以防止过拟合。随机森林提供特征重要性排名，并能有效处理非线性关系。
+
+\textbf{梯度提升}：一种顺序集成方法，迭代地构建模型，每个新模型修正前模型的错误。这种方法在分类任务中通常实现高准确性。
+
+\textbf{逻辑回归}：具有L2正则化的线性模型，适用于二元分类。尽管简单，逻辑回归在医学应用中由于其可解释性而表现良好。
+
+\textbf{支持向量机}：使用径向基函数（RBF）核的基于核的方法，具有优化的超参数。SVM对具有清晰分离边界的高维数据有效。
